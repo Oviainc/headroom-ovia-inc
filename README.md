@@ -69,7 +69,7 @@ Ovia modifications are documentation only: this header, as expanded on December 
 <!-- mcp-name: io.github.headroomlabs-ai/headroom -->
 
 **Headroom** (`headroom-ai` on PyPI and npm) compresses everything your AI agent
-reads — tool outputs, logs, RAG chunks, files, and conversation history — before
+reads, tool outputs, logs, RAG chunks, files, and conversation history, before
 it reaches the LLM. Same answers, fewer input tokens. Measured: 21–57% fewer
 input tokens on four agent scenarios, 90%+ on repeated JSON arrays and log
 lines, little on prose ([Proof](#proof-measured-token-savings)). Compression
@@ -120,14 +120,14 @@ Zero code changes. [Agent compatibility](#agent-compatibility) ·
 
 ## What it does
 
-- **Library** — `compress(messages)` in Python or TypeScript, inline in any app.
-- **Proxy** — `headroom proxy --port 8787`, zero code changes, any language.
-- **Agent wrap** — `headroom wrap claude|codex|grok|copilot|cursor|aider|opencode|cline|continue|goose|openhands|openclaw|vibe|omp|droid|zcode` in one command; undo with `headroom unwrap <tool>`.
-- **MCP server** — `headroom_compress`, `headroom_retrieve`, `headroom_stats` for any MCP client.
-- **Cross-agent memory** — one shared store across Claude, Codex, Gemini and Grok, with automatic dedup.
-- **`headroom learn`** — mines failed sessions and writes corrections to `CLAUDE.local.md` (default, gitignored), `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` or `GROK.md`.
-- **Output token reduction** — trims what the model *writes back*, not only what you send. See [below](#output-token-reduction).
-- **Reversible (CCR)** — originals are cached locally and retrieved on demand.
+- **Library**, `compress(messages)` in Python or TypeScript, inline in any app.
+- **Proxy**, `headroom proxy --port 8787`, zero code changes, any language.
+- **Agent wrap**, `headroom wrap claude|codex|grok|copilot|cursor|aider|opencode|cline|continue|goose|openhands|openclaw|vibe|omp|droid|zcode` in one command; undo with `headroom unwrap <tool>`.
+- **MCP server**, `headroom_compress`, `headroom_retrieve`, `headroom_stats` for any MCP client.
+- **Cross-agent memory**, one shared store across Claude, Codex, Gemini and Grok, with automatic dedup.
+- **`headroom learn`**, mines failed sessions and writes corrections to `CLAUDE.local.md` (default, gitignored), `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` or `GROK.md`.
+- **Output token reduction**, trims what the model *writes back*, not only what you send. See [below](#output-token-reduction).
+- **Reversible (CCR)**, originals are cached locally and retrieved on demand.
 
 ## How it works
 
